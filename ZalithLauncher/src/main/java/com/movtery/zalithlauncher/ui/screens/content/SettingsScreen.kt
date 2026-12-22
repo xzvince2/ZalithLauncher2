@@ -65,6 +65,7 @@ import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 import com.movtery.zalithlauncher.ui.screens.content.elements.CategoryIcon
 import com.movtery.zalithlauncher.ui.screens.content.elements.CategoryItem
+import com.movtery.zalithlauncher.ui.screens.content.elements.CategorySidebar
 import com.movtery.zalithlauncher.ui.screens.content.settings.AboutInfoScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.ControlManageScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.ControlSettingsScreen
@@ -136,60 +137,13 @@ private fun TabMenu(
     settingsScreenKey: TitledNavKey?,
     navigateTo: (TitledNavKey) -> Unit
 ) {
-    val ctx = rememberAnimatedContext(isVisible = isVisible)
-
-    Row(modifier = modifier.animated(ctx, from = AnimatedDirection.Left)) {
-        val scrollState = rememberScrollState()
-        Column(
-            modifier = Modifier
-                .width(168.dp)
-                .fillMaxHeight()
-                .fadeEdge(scrollState)
-                .verticalScroll(scrollState)
-                .padding(horizontal = 10.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            settingItems.forEach { item ->
-                if (item.division) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 6.dp),
-                        color = MaterialTheme.colorScheme.outlineVariant
-                    )
-                }
-
-                val selected = settingsScreenKey == item.key
-                val contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
-                        .clickable(role = Role.Tab) { navigateTo(item.key) }
-                        .padding(horizontal = 8.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    CompositionLocalProvider(LocalContentColor provides contentColor) {
-                        Box(modifier = Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-                            item.icon()
-                        }
-                        MarqueeText(
-                            text = stringResource(item.textRes),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = contentColor
-                        )
-                    }
-                }
-            }
-        }
-        Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .width(1.dp)
-                .background(MaterialTheme.colorScheme.outlineVariant)
-        )
-    }
+    CategorySidebar(
+        modifier = modifier,
+        items = settingItems,
+        currentKey = settingsScreenKey,
+        isVisible = isVisible,
+        onSelect = navigateTo
+    )
 }
 
 @Composable
