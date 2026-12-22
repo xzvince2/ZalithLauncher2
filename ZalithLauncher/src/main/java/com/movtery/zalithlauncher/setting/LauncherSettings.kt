@@ -56,6 +56,11 @@ object LauncherSettings : SettingsRegistry() {
     val launcherDarkMode = enumSetting("launcherDarkMode", DarkMode.FollowSystem)
 
     /**
+     * 深色模式下使用纯黑背景（AMOLED）
+     */
+    val launcherAmoled = boolSetting("launcherAmoled", false)
+
+    /**
      * 启动器语言
      */
     val launcherLanguage = enumSetting("launcherLanguage", AppLanguage.FOLLOW_SYSTEM)

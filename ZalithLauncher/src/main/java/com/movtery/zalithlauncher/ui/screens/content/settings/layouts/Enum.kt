@@ -49,7 +49,7 @@ fun <E: Enum<E>> EnumSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getRadioText: @Composable (E) -> String,
@@ -68,7 +68,7 @@ fun <E: Enum<E>> EnumSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             TitleAndSummary(
@@ -116,7 +116,7 @@ fun <E: Enum<E>> EnumSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getRadioText: @Composable (E) -> String,

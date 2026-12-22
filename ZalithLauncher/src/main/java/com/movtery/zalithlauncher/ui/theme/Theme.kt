@@ -620,8 +620,10 @@ fun ZalithLauncherTheme(
 
     val context = LocalContext.current
 
-    val targetColorScheme = remember(darkTheme, dynamicColor, colorTheme, customColor, customPaletteStyle) {
-        when {
+    val amoled = LauncherSettings.launcherAmoled.state
+
+    val targetColorScheme = remember(darkTheme, dynamicColor, colorTheme, customColor, customPaletteStyle, amoled) {
+        val base = when {
             dynamicColor && colorTheme == ColorThemeType.DYNAMIC && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
                 if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
             }
@@ -656,6 +658,7 @@ fun ZalithLauncherTheme(
                 else -> embermireLight
             }
         }
+        if (darkTheme && amoled) base.toAmoled() else base
     }
 
     var currentDarkTheme by remember { mutableStateOf(darkTheme) }
@@ -702,4 +705,16 @@ private val FlatShapes = Shapes(
     medium = RoundedCornerShape(6.dp),
     large = RoundedCornerShape(8.dp),
     extraLarge = RoundedCornerShape(10.dp)
+)
+
+private fun ColorScheme.toAmoled(): ColorScheme = copy(
+    background = Color.Black,
+    surface = Color.Black,
+    surfaceDim = Color.Black,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color(0xFF080808),
+    surfaceContainer = Color(0xFF0E0E0E),
+    surfaceContainerHigh = Color(0xFF141414),
+    surfaceContainerHighest = Color(0xFF1A1A1A),
+    surfaceVariant = Color(0xFF141414)
 )

@@ -42,7 +42,7 @@ fun SwitchSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     enabled: Boolean = true,
@@ -63,7 +63,7 @@ fun SwitchSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = 12.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -107,7 +107,7 @@ fun SwitchSettingsCard(
     onCheckedChange: (Boolean) -> Unit = {},
     title: String,
     position: CardPosition,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     enabled: Boolean = true,

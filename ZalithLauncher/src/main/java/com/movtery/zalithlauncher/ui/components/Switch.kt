@@ -16,73 +16,80 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
  */
 
+
 package com.movtery.zalithlauncher.ui.components
 
-import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.movtery.zalithlauncher.R
 
+private val TrackWidth = 38.dp
+private val TrackHeight = 20.dp
+private val ThumbSize = 14.dp
+private val ThumbInset = 3.dp
+
+/**
+ * 扁平方角开关：与启动器整体的直角风格保持一致
+ */
 @Composable
 fun DefaultSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    @Suppress("UNUSED_PARAMETER")
     colors: SwitchColors = SwitchDefaults.colors(),
     interactionSource: MutableInteractionSource? = null
 ) {
-    Switch(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        modifier = modifier,
-        enabled = enabled,
-        thumbContent = {
-            val rotation by animateFloatAsState(
-                if (checked) 0.0f else -(180.0f)
-            )
-            Crossfade(
-                modifier = Modifier.rotate(rotation),
-                targetState = checked
-            ) {
-                Icon(
-                    modifier = Modifier.size(16.dp),
-                    painter = painterResource(
-                        if (it) R.drawable.ic_check else R.drawable.ic_close
-                    ),
-                    contentDescription = null,
-                    tint = colors.trackColor(enabled, checked)
-                )
-            }
-        },
-        colors = colors,
-        interactionSource = interactionSource
-    )
-}
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(4.dp)
 
-/**
- * Represents the color used for the switch's track, depending on [enabled] and [checked].
- *
- * @param enabled whether the [Switch] is enabled or not
- * @param checked whether the [Switch] is checked or not
- */
-@Stable
-private fun SwitchColors.trackColor(enabled: Boolean, checked: Boolean): Color =
-    if (enabled) {
-        if (checked) checkedTrackColor else uncheckedTrackColor
-    } else {
-        if (checked) disabledCheckedTrackColor else disabledUncheckedTrackColor
+    val trackColor by animateColorAsState(if (checked) scheme.primary else scheme.surfaceContainerHighest)
+    val thumbColor by animateColorAsState(if (checked) scheme.onPrimary else scheme.outline)
+    val thumbOffset by animateDpAsState(if (checked) TrackWidth - ThumbSize - ThumbInset else ThumbInset)
+
+    Box(
+        modifier = modifier
+            .alpha(if (enabled) 1f else 0.38f)
+            .size(TrackWidth, TrackHeight)
+            .clip(shape)
+            .background(trackColor)
+            .border(1.dp, if (checked) scheme.primary else scheme.outline, shape)
+            .toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                interactionSource = interactionSource,
+                indication = null,
+                onValueChange = onCheckedChange
+            ),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Box(
+            modifier = Modifier
+                .offset(x = thumbOffset)
+                .size(ThumbSize)
+                .clip(RoundedCornerShape(3.dp))
+                .background(thumbColor)
+        )
     }
+}

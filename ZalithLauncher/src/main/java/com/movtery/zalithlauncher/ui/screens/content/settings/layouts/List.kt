@@ -71,7 +71,7 @@ private fun <E> BaseListSettingsCard(
     position: CardPosition,
     itemLayout: @Composable (E) -> Unit,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     middleLayout: (@Composable ColumnScope.() -> Unit)? = null,
@@ -105,7 +105,7 @@ private fun <E> BaseListSettingsCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(enabled = enabled) { onExpandChange(!expanded) }
-                        .padding(all = 16.dp)
+                        .padding(all = 12.dp)
                 ) {
                     Column(
                         modifier = Modifier.weight(1f),
@@ -175,7 +175,7 @@ fun <E> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
@@ -248,7 +248,7 @@ fun <E> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
@@ -295,7 +295,7 @@ fun <E: Enum<E>> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
@@ -340,7 +340,7 @@ fun <E> StringListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     getItemID: (E) -> String,

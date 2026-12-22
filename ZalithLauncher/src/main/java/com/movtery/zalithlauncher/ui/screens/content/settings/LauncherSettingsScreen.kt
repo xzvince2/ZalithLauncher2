@@ -202,6 +202,14 @@ fun LauncherSettingsScreen(
                         getItemText = { stringResource(it.textRes) }
                     )
 
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = LauncherSettings.launcherAmoled,
+                        title = stringResource(R.string.settings_launcher_amoled_title),
+                        summary = stringResource(R.string.settings_launcher_amoled_summary)
+                    )
+
                     ListSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Middle,

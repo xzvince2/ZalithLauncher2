@@ -48,7 +48,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
@@ -76,7 +76,7 @@ fun IntSliderSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Column(
@@ -130,7 +130,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
@@ -179,7 +179,7 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,

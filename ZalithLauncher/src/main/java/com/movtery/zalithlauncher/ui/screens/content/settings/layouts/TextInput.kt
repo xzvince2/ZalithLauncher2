@@ -42,7 +42,7 @@ fun TextInputSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     onValueChange: (String) -> Unit = {},
@@ -65,7 +65,7 @@ fun TextInputSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             TitleAndSummary(
@@ -104,7 +104,7 @@ fun TextInputSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
+    outerShape: Dp = 8.dp,
     innerShape: Dp = 4.dp,
     summary: String? = null,
     label: String? = null,
