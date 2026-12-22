@@ -52,6 +52,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -379,7 +383,7 @@ private fun <E: TitledNavKey> TopBar(
                         end.linkTo(parent.end, margin = 12.dp)
                     },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 AnimatedVisibility(
                     visible = !(isTasksExpanded || taskRunning),
@@ -408,16 +412,14 @@ private fun <E: TitledNavKey> TopBar(
                     }
                 }
 
-                IconButton(
+                ToolbarButton(
+                    selected = false,
+                    painter = painterResource(R.drawable.ic_folder_filled),
+                    text = stringResource(R.string.launcher_toolbar_folders),
                     onClick = openFileManager
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_folder_filled),
-                        contentDescription = null
-                    )
-                }
+                )
 
-                TopBarRailItem(
+                ToolbarButton(
                     selected = inMultiplayerScreen,
                     painter = painterResource(R.drawable.ic_group_filled),
                     text = stringResource(R.string.terracotta),
@@ -426,7 +428,7 @@ private fun <E: TitledNavKey> TopBar(
                     },
                 )
 
-                TopBarRailItem(
+                ToolbarButton(
                     selected = inDownloadScreen,
                     painter = painterResource(R.drawable.ic_download_2_filled),
                     text = stringResource(R.string.generic_download),
@@ -435,7 +437,7 @@ private fun <E: TitledNavKey> TopBar(
                     },
                 )
 
-                TopBarRailItem(
+                ToolbarButton(
                     selected = inSettingsScreen,
                     painter = painterResource(R.drawable.ic_settings_filled),
                     text = stringResource(R.string.generic_setting),
@@ -449,38 +451,34 @@ private fun <E: TitledNavKey> TopBar(
 }
 
 @Composable
-private fun TopBarRailItem(
+private fun ToolbarButton(
     selected: Boolean,
     painter: Painter,
     text: String,
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
-    textStyle: TextStyle = MaterialTheme.typography.labelMedium
 ) {
-    TextRailItem(
-        modifier = modifier,
-        onClick = onClick,
-        text = {
-            AnimatedVisibility(visible = selected) {
-                Row {
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = text,
-                        style = textStyle
-                    )
-                }
-            }
-        },
-        icon = {
-            Icon(
-                painter = painter,
-                contentDescription = text
-            )
-        },
-        selected = selected,
-        selectedPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-        unSelectedPadding = PaddingValues(all = 8.dp),
-    )
+    val shape = RoundedCornerShape(4.dp)
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f) else Color.Transparent)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Icon(
+            modifier = Modifier.size(18.dp),
+            painter = painter,
+            contentDescription = null
+        )
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1
+        )
+    }
 }
 
 @Composable
